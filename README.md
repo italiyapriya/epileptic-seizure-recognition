@@ -1,25 +1,26 @@
 # Epileptic Seizure Recognition using Deep Learning & Keras Tuner
 
-A deep learning classification project that analyzes multi-channel EEG brainwave signal recordings to distinguish epileptic seizure activity from non-seizure states.
+A deep learning classification project that analyzes time-series electroencephalogram (EEG) brainwave recordings to detect epileptic seizure activity accurately and support clinical screening.
 
 ## Overview
-Detecting epileptic seizures accurately from electroencephalogram (EEG) data is essential for timely medical diagnosis and monitoring. This project builds and tunes a deep neural network on time-series EEG numerical features to classify seizure vs. non-seizure recordings.
+Early and accurate identification of epileptic seizures from raw EEG signals helps neurologists reduce manual review time and improve patient monitoring. This project preprocesses 178-channel EEG time-series data, tunes hyperparameters using Keras Tuner, and trains a deep learning model to distinguish seizure activity from non-seizure brain states.
 
 ## Tech Stack
 - **Language:** Python
-- **Deep Learning & Tuning:** TensorFlow, Keras, Keras Tuner
-- **Data Processing & Visualization:** Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
+- **Deep Learning & Tuning:** TensorFlow, Keras (1D-CNN / ANN), Keras Tuner
+- **Data Analysis & Preprocessing:** Pandas, NumPy, Scikit-learn
+- **Visualization:** Matplotlib, Seaborn
 - **Environment:** Google Colab
 
 ## Workflow
-1. **Data Preprocessing:** Cleaned multi-channel EEG signal data, converted labels for binary seizure classification, and standardized numerical features using `StandardScaler`.
-2. **Model Architecture:** Built a Deep Neural Network (DNN) with Dense and Dropout layers for tabular time-series classification.
-3. **Hyperparameter Tuning:** Used **Keras Tuner** to automatically optimize the number of hidden units, dropout rates, and learning rate to maximize validation accuracy and reduce overfitting.
-4. **Evaluation:** Evaluated model performance on unseen test data using accuracy, precision, recall, and confusion matrix metrics.
+1. **Exploratory Data Analysis (EDA):** Inspected class balance across EEG recording states, verified missing values, and visualized seizure vs. non-seizure waveform amplitudes.
+2. **Data Preprocessing:** Converted multi-class labels into binary seizure vs. non-seizure targets, split data into training and testing sets, and standardized EEG signal features.
+3. **Hyperparameter Tuning & Model Building:** Used Keras Tuner to optimize layer units, dropout rates, and learning rates for a 1D Convolutional Neural Network (1D-CNN) with ReLU and Sigmoid activations.
+4. **Evaluation:** Assessed model performance using accuracy, precision, recall, F1-score, ROC-AUC, and confusion matrices.
 
 ## How to Run
 1. Click the **Open in Colab** badge at the top of the notebook.
-2. Run all cells sequentially to preprocess the EEG dataset, run Keras Tuner optimization, and view evaluation results.
+2. Upload `epileptic_seizure_data.csv` and execute all cells in order to preprocess the EEG signals, run hyperparameter tuning, and evaluate seizure predictions.
 
 ## Author
 **Priya Italiya**  
